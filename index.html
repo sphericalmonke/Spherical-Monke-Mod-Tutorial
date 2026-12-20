@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spherical Monke: Mod Tutorial</title>
+  <style>
+    @font-face {
+      font-family: 'GorillaTag';
+      src: url('./fonts/gorilla-tag-font.otf') format('opentype');
+      font-weight: 400 900;
+      font-display: swap;
+    }
+
+    :root {
+      --cream: #F5EEDB;
+      --cream-dark: #E8DEC3;
+      --paper: #FFFDF7;
+      --ink: #1D130E;
+      --green: #36BD58;
+      --green-dark: #259442;
+      --blue: #38BDF8;
+      --blue-dark: #0284C7;
+      --amber: #FFBE3B;
+      --amber-dark: #D97706;
+      --red: #EF4444;
+      --red-dark: #B91C1C;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(54, 189, 88, 0.2), transparent 38%),
+        linear-gradient(180deg, #E3F2FD 0%, #F5EEDB 32%, #EDE3C8 100%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .font-gtag {
+      font-family: 'GorillaTag', Impact, 'Arial Black', sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 18px 72px;
+    }
+
+    /* Sticky Nav */
+    .topnav {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(245, 238, 219, 0.94);
+      backdrop-filter: blur(8px);
+      border: 3px solid var(--ink);
+      border-bottom-width: 6px;
+      border-radius: 18px;
+      padding: 10px 14px;
+      box-shadow: 0 6px 0 rgba(29, 19, 14, 0.22);
+      margin-bottom: 24px;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      border-bottom-width: 5px;
+      border-radius: 12px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+    .nav-pill:hover { transform: translateY(-2px); background: var(--amber); }
+    .nav-pill.blue { background: var(--blue); color: var(--ink); }
+    .nav-pill.blue:hover { background: #7DD3FC; }
+    .nav-pill.red { background: #FEE2E2; color: #7F1D1D; }
+    .nav-pill.red:hover { background: #FCA5A5; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 10px 0 26px;
+    }
+
+    .logo-box {
+      max-width: 660px;
+      margin: 0 auto 14px;
+      filter: drop-shadow(0 8px 0 rgba(29, 19, 14, 0.25));
+    }
+
+    .hero-sub {
+      max-width: 680px;
+      margin: 0 auto 18px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #3B281E;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Chunky Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      border: 3px solid var(--ink);
+      border-bottom-width: 6px;
+      border-radius: 14px;
+      padding: 10px 18px;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 0 5px 0 rgba(29, 19, 14, 0.25);
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(2px); border-bottom-width: 3px; }
+    .btn-green { background: var(--green); color: #FFFDF7; text-shadow: 0 2px 0 var(--ink); }
+    .btn-green:hover { background: #4ADE80; }
+    .btn-blue { background: var(--blue); color: var(--ink); }
+    .btn-blue:hover { background: #7DD3FC; }
+    .btn-amber { background: var(--amber); color: var(--ink); }
+    .btn-amber:hover { background: #FCD34D; }
+    .btn-red { background: var(--red); color: #FFFDF7; text-shadow: 0 2px 0 var(--ink); }
+
+    /* Cards / Sections */
+    .section-card {
+      background: var(--cream);
+      border: 4px solid var(--ink);
+      border-bottom-width: 8px;
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 26px;
+      box-shadow: 0 8px 0 rgba(29, 19, 14, 0.2);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 20px;
+      border-bottom: 3.5px solid var(--ink);
+      background: var(--amber);
+    }
+    .section-head.green { background: var(--green); color: #FFFDF7; text-shadow: 0 2px 0 var(--ink); }
+    .section-head.blue { background: var(--blue); color: var(--ink); }
+    .section-head.red { background: var(--red); color: #FFFDF7; text-shadow: 0 2px 0 var(--ink); }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.15;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      background: var(--paper);
+      color: var(--ink);
+      text-shadow: none;
+    }
+
+    .section-body {
+      padding: 20px;
+    }
+
+    /* Steps grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-bottom-width: 6px;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 2.5px solid var(--ink);
+      background: var(--blue);
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .step-box h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+    .step-box p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #3E2A1E;
+      font-weight: 600;
+    }
+
+    /* Code blocks */
+    .code-wrap {
+      position: relative;
+      background: #141A24;
+      color: #E2E8F0;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      background: #1E293B;
+      border-bottom: 2px solid #0F172A;
+      font-size: 12px;
+      font-weight: 800;
+      color: #7DD3FC;
+    }
+
+    pre {
+      margin: 0;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .copy-mini {
+      cursor: pointer;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: var(--amber);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 3px 9px;
+    }
+    .copy-mini:hover { background: #FCD34D; }
+
+    /* API Pills */
+    .api-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .api-item {
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .api-item code {
+      display: block;
+      font-weight: 800;
+      font-size: 12.5px;
+      color: var(--blue-dark);
+      margin-bottom: 3px;
+    }
+    .api-item span {
+      font-size: 12px;
+      font-weight: 600;
+      color: #4A3528;
+    }
+
+    /* Create Link Studio */
+    .dropzone {
+      border: 3.5px dashed var(--ink);
+      border-radius: 18px;
+      background: #E0F2FE;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.1s ease;
+    }
+    .dropzone.dragover {
+      background: #BAE6FD;
+      transform: scale(1.01);
+    }
+
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 220px;
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      background: var(--paper);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--blue-dark); }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .file-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .file-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .tag-sh {
+      background: var(--green);
+      color: #FFFDF7;
+      border: 2px solid var(--ink);
+      border-radius: 7px;
+      padding: 1px 7px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .tag-file {
+      background: var(--blue);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 7px;
+      padding: 1px 7px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .link-output {
+      margin-top: 16px;
+      background: #ECFDF5;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 14px;
+      display: none;
+    }
+    .link-output.show { display: block; }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--red-dark);
+    }
+
+    /* Shared link banner when opening ?mod=... */
+    .shared-banner {
+      display: none;
+      margin-bottom: 22px;
+      background: #DBEAFE;
+      border: 4px solid var(--ink);
+      border-bottom-width: 7px;
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    .shared-banner.show { display: block; }
+
+    /* Rules cards */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .rule-card {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-bottom-width: 6px;
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .rule-card.danger { background: #FEE2E2; }
+    .rule-card.warn { background: #FEF3C7; }
+    .rule-card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+    .rule-card p {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 650;
+      color: #2B1C14;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #4A3528;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .section-head h2 { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top Sticky Nav -->
+    <nav class="topnav" aria-label="Page sections">
+      <a class="nav-pill font-gtag" href="#console">1. SECRET CONSOLE</a>
+      <a class="nav-pill font-gtag" href="#build">2. MAKE A MOD</a>
+      <a class="nav-pill blue font-gtag" href="#create-link">3. CREATE LINK</a>
+      <a class="nav-pill red font-gtag" href="#rules">4. MOD RULES</a>
+    </nav>
+
+    <!-- Decoded Shared Mod Banner (auto-shows when someone visits ?mod=...) -->
+    <div id="shared-banner" class="shared-banner">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <span class="badge" style="background:#38BDF8;">MOD LINK DETECTED</span>
+          <h3 id="shared-title" class="font-gtag" style="margin:6px 0 4px;font-size:20px;">CUSTOM MOD BUNDLE</h3>
+          <p id="shared-files" style="margin:0;font-size:13px;font-weight:700;"></p>
+        </div>
+        <button id="btn-copy-shared" type="button" class="btn btn-green font-gtag">COPY LINK FOR CONSOLE</button>
+      </div>
+    </div>
+
+    <!-- Hero with Original Spherical Monke Logo + Blue MOD TUTORIAL Text -->
+    <header class="hero">
+      <div class="logo-box" id="logo-mount" role="img" aria-label="Spherical Monke: Mod Tutorial"></div>
+      <p class="hero-sub">
+        Learn where the Secret Command Prompt is hidden, how to build &amp; run mods for
+        <strong>Spherical Monke</strong>, and how to generate a working mod link even if you
+        don&apos;t have a GitHub account!
+      </p>
+      <div class="hero-actions">
+        <a href="#console" class="btn btn-green font-gtag">START TUTORIAL</a>
+        <a href="#create-link" class="btn btn-blue font-gtag">CREATE A MOD LINK</a>
+        <a href="https://github.com/minecraft-is-lovely/SphericalSH" target="_blank" rel="noopener" class="btn btn-amber font-gtag">OFFICIAL SPHERICALSH</a>
+      </div>
+    </header>
+
+    <!-- SECTION 1: Secret Command Prompt & How to Use Mods -->
+    <section id="console" class="section-card">
+      <div class="section-head green">
+        <h2 class="font-gtag">1. WHERE IS THE SECRET COMMAND PROMPT?</h2>
+        <span class="badge">4 CLICKS ON LOGO</span>
+      </div>
+      <div class="section-body">
+        <div class="steps-grid">
+          <div class="step-box">
+            <div class="step-num font-gtag">1</div>
+            <h3 class="font-gtag">OPEN THE INTRO SCREEN</h3>
+            <p>Launch Spherical Monke and stay on the main title screen where the big <strong>SPHERICAL MONKE</strong> logo sits above PLAY.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num font-gtag">2</div>
+            <h3 class="font-gtag">CLICK THE LOGO 4 TIMES</h3>
+            <p>Tap or click directly on the <strong>SPHERICAL MONKE</strong> logo <strong>4 times</strong>. The Secret Command Prompt terminal will pop open!</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num font-gtag">3</div>
+            <h3 class="font-gtag">PASTE A MOD LINK &amp; RUN</h3>
+            <p>Paste any public GitHub repo URL (or a <strong>Create Link</strong> URL from Section 3 below) and hit <strong>RUN</strong>. The console fetches every file and runs <code>run.sh</code>!</p>
+          </div>
+        </div>
+
+        <div class="code-wrap" style="margin-top:16px;">
+          <div class="code-bar">
+            <span>OFFICIAL LEGAL MOD EXAMPLE — SPHERICALSH</span>
+            <button class="copy-mini" type="button" data-copy="https://github.com/minecraft-is-lovely/SphericalSH">COPY URL</button>
+          </div>
+          <pre>https://github.com/minecraft-is-lovely/SphericalSH</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: How to Make a Mod -->
+    <section id="build" class="section-card">
+      <div class="section-head">
+        <h2 class="font-gtag">2. HOW TO MAKE A MOD</h2>
+        <span class="badge">run.sh + .js</span>
+      </div>
+      <div class="section-body">
+        <p style="margin-top:0;font-weight:700;font-size:14.5px;">
+          Every Spherical Monke mod needs at least one <code>.sh</code> file (recommended: <code>run.sh</code>) as the entrypoint.
+          Inside <code>run.sh</code>, you can run shell commands or launch a JavaScript file with <code>node mymod.js</code> to interact with the live game!
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-bar">
+            <span>run.sh — Mod Entrypoint</span>
+            <button class="copy-mini" type="button" data-copy-el="tpl-runsh">COPY</button>
+          </div>
+          <pre id="tpl-runsh">#!/bin/sh
+echo "Loading My First Spherical Monke Mod..."
+node mod.js
+echo "Done!"</pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-bar">
+            <span>mod.js — Live Game JavaScript</span>
+            <button class="copy-mini" type="button" data-copy-el="tpl-modjs">COPY</button>
+          </div>
+          <pre id="tpl-modjs">// Runs inside Spherical Monke when launched from run.sh
+game.setColor('#38BDF8');
+game.spawnParticles(40, '#38BDF8');
+game.setGravityScale(0.75);
+console.log('My mod is active!');
+game.enterGame();</pre>
+        </div>
+
+        <h3 class="font-gtag" style="margin:20px 0 8px;font-size:17px;">BUILT-IN <code>game</code> API REFERENCE</h3>
+        <div class="api-grid">
+          <div class="api-item"><code>game.setColor('#38BDF8')</code><span>Change your monke body color live.</span></div>
+          <div class="api-item"><code>game.setName('MONKE')</code><span>Change your local display name.</span></div>
+          <div class="api-item"><code>game.setPosition(x, y)</code><span>Teleport your monke to coordinates.</span></div>
+          <div class="api-item"><code>game.setVelocity(vx, vy)</code><span>Launch your monke with custom speed.</span></div>
+          <div class="api-item"><code>game.setGravityScale(0.5)</code><span>Adjust gravity (low-grav / moon mode).</span></div>
+          <div class="api-item"><code>game.setSpeedMultiplier(2)</code><span>Scale movement speed (0.2x to 8x).</span></div>
+          <div class="api-item"><code>game.setJumpMultiplier(1.5)</code><span>Boost arm push / jump power.</span></div>
+          <div class="api-item"><code>game.setFlyMode(true)</code><span>Toggle free-fly mode.</span></div>
+          <div class="api-item"><code>game.setNoClip(true)</code><span>Toggle noclip through walls.</span></div>
+          <div class="api-item"><code>game.setMap('forest')</code><span>Switch maps (forest, mall, canyons...).</span></div>
+          <div class="api-item"><code>game.setFilter('hue-rotate(90deg)')</code><span>Apply live CSS visual filters.</span></div>
+          <div class="api-item"><code>game.spawnParticles(30, '#FFCC33')</code><span>Burst spark particles around you.</span></div>
+          <div class="api-item"><code>game.enterGame()</code><span>Close console &amp; jump into the game.</span></div>
+          <div class="api-item"><code>fs.readFileSync('data.json')</code><span>Read any other file bundled in your mod.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Create Link (No GitHub Account Needed!) -->
+    <section id="create-link" class="section-card">
+      <div class="section-head blue">
+        <h2 class="font-gtag">3. CREATE LINK (NO GITHUB ACCOUNT NEEDED!)</h2>
+        <span class="badge">INSTANT MOD URL</span>
+      </div>
+      <div class="section-body">
+        <p style="margin-top:0;font-weight:700;font-size:14.5px;">
+          Don&apos;t have a GitHub account or don&apos;t want to make a public repository? Import the mod files you made
+          (<code>run.sh</code>, <code>.js</code>, <code>.json</code>, etc.) below and click
+          <strong>CREATE MOD LINK</strong>. It packs your files into a working link hosted right on this GitHub Page
+          that you can paste straight into Spherical Monke&apos;s Secret Command Prompt!
+        </p>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Import mod files">
+          <div class="font-gtag" style="font-size:19px;margin-bottom:4px;">DROP YOUR MOD FILES HERE OR CLICK TO IMPORT</div>
+          <div style="font-size:13px;font-weight:700;color:#1E3A5F;">
+            Import your <code>run.sh</code> + any <code>.js</code> / <code>.json</code> files you made
+          </div>
+          <input id="file-input" type="file" multiple accept=".sh,.js,.json,.txt,.md,.css,.html" style="display:none;" />
+        </div>
+
+        <div class="field-row">
+          <input id="mod-name" class="text-input" type="text" maxlength="40" placeholder="Mod name (e.g. my-cool-mod)" />
+          <button id="btn-import" type="button" class="btn btn-amber font-gtag">IMPORT FILES</button>
+          <button id="btn-load-starter" type="button" class="btn font-gtag">LOAD STARTER</button>
+          <button id="btn-clear-files" type="button" class="btn font-gtag">CLEAR</button>
+        </div>
+
+        <div id="file-list" class="file-list"></div>
+        <div id="link-status" class="status-msg"></div>
+
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button id="btn-create-link" type="button" class="btn btn-blue font-gtag" style="font-size:16px;padding:12px 24px;">
+            CREATE MOD LINK
+          </button>
+          <span id="sh-check" class="badge">IMPORT A .sh FILE FIRST</span>
+        </div>
+
+        <div id="link-output" class="link-output">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <span class="font-gtag" style="font-size:15px;color:#065F46;">YOUR WORKING MOD LINK IS READY!</span>
+            <span id="link-size" class="badge">0 chars</span>
+          </div>
+          <input id="generated-url" class="text-input" type="text" readonly style="width:100%;font-family:monospace;font-size:12px;" />
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;">
+            <button id="btn-copy-link" type="button" class="btn btn-green font-gtag">COPY MOD LINK</button>
+            <a id="btn-test-link" href="#" target="_blank" rel="noopener" class="btn font-gtag">OPEN LINK PREVIEW</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Official Rules for Making Mods -->
+    <section id="rules" class="section-card">
+      <div class="section-head red">
+        <h2 class="font-gtag">4. RULES FOR MAKING MODS</h2>
+        <span class="badge">READ BEFORE SHARING</span>
+      </div>
+      <div class="section-body">
+        <div class="rules-grid">
+          <div class="rule-card danger">
+            <h3 class="font-gtag">1. ONLY OFFICIAL MODS ARE LEGAL</h3>
+            <p>
+              <strong>SphericalSH</strong> and other official mods are the <strong>ONLY legal mods</strong> in public lobbies.
+              Non-owner mods are illegal to use in public games. <strong>Moderators / Palletes</strong> must get
+              <strong>permission from Ketch</strong> before owning or posting an officially legal mod online.
+            </p>
+          </div>
+          <div class="rule-card danger">
+            <h3 class="font-gtag">2. NO CHEATING OR SERVER HACKS</h3>
+            <p>
+              Never build or use server-sided hacks, tag exploits, or unfair fly/speed/noclip mods against other players.
+              Getting caught results in a <strong>Temporary Ban, Permanent Ban, and IP Ban</strong>.
+            </p>
+          </div>
+          <div class="rule-card warn">
+            <h3 class="font-gtag">3. NO MODDED TTS OPTIONS</h3>
+            <p>
+              Using Text-to-Speech (TTS) with modded or custom phrases in lobbies is strictly against the rules and
+              will result in a ban. Stick to the built-in official TTS phrases.
+            </p>
+          </div>
+          <div class="rule-card warn">
+            <h3 class="font-gtag">4. NO MALICIOUS OR IMPERSONATION MODS</h3>
+            <p>
+              Do not create mods that impersonate <strong>Ketch</strong>, <strong>Palletes (Moderators)</strong>, or
+              popular creators, and never include scripts that disrupt or harm another player&apos;s account.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="font-gtag">
+      SPHERICAL MONKE: MOD TUTORIAL &middot; HOSTED ON GITHUB PAGES
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Render Original Spherical Monke SVG Logo + Blue "MOD TUTORIAL" Text
+    // =========================================================================
+    (function renderLogo() {
+      const GLYPHS = {
+        S: { w: 44, d: 'M 41 13 L 36 3 L 7 3 L 2 12 L 2 30 L 10 36 L 30 39 L 30 49 L 13 49 L 11 43 L 1 46 L 6 61 L 37 61 L 43 51 L 43 32 L 35 26 L 15 23 L 15 14 L 31 14 L 33 18 Z' },
+        P: { w: 43, d: 'M 2 3 L 35 3 L 42 11 L 42 33 L 34 41 L 16 41 L 16 61 L 2 61 Z M 16 15 L 16 29 L 29 29 L 29 15 Z' },
+        H: { w: 44, d: 'M 2 3 L 16 3 L 16 25 L 28 25 L 28 3 L 42 3 L 42 61 L 28 61 L 28 37 L 16 37 L 16 61 L 2 61 Z' },
+        E: { w: 39, d: 'M 2 3 L 38 3 L 37 15 L 16 15 L 16 25 L 34 25 L 33 37 L 16 37 L 16 49 L 38 49 L 37 61 L 2 61 Z' },
+        R: { w: 45, d: 'M 2 3 L 35 3 L 42 11 L 42 31 L 33 39 L 44 61 L 29 61 L 20 41 L 16 41 L 16 61 L 2 61 Z M 16 15 L 16 29 L 29 29 L 29 15 Z' },
+        I: { w: 22, d: 'M 3 3 L 19 3 L 19 61 L 3 61 Z' },
+        C: { w: 42, d: 'M 41 16 L 34 3 L 9 3 L 2 13 L 2 51 L 9 61 L 35 61 L 41 47 L 29 44 L 27 49 L 16 49 L 16 15 L 27 15 L 29 20 Z' },
+        A: { w: 47, d: 'M 15 3 L 32 3 L 46 61 L 32 61 L 29 49 L 18 49 L 15 61 L 1 61 Z M 23.5 18 L 19.5 37 L 27.5 37 Z' },
+        L: { w: 37, d: 'M 2 3 L 16 3 L 16 48 L 36 48 L 35 61 L 2 61 Z' },
+        M: { w: 56, d: 'M 2 3 L 18 3 L 28 31 L 38 3 L 54 3 L 54 61 L 40 61 L 40 25 L 32 48 L 24 48 L 16 25 L 16 61 L 2 61 Z' },
+        O: { w: 48, d: 'M 11 3 L 37 3 L 46 13 L 46 51 L 37 61 L 11 61 L 2 51 L 2 13 Z M 16 16 L 16 48 L 32 48 L 32 16 Z' },
+        N: { w: 46, d: 'M 2 3 L 16 3 L 32 37 L 32 3 L 44 3 L 44 61 L 30 61 L 14 26 L 14 61 L 2 61 Z' },
+        K: { w: 45, d: 'M 2 3 L 16 3 L 16 26 L 30 3 L 44 3 L 29 29 L 44 61 L 29 61 L 18 38 L 16 41 L 16 61 L 2 61 Z' },
+        D: { w: 45, d: 'M 2 3 L 33 3 L 43 13 L 43 51 L 33 61 L 2 61 Z M 16 15 L 16 49 L 29 49 L 29 15 Z' },
+        T: { w: 44, d: 'M 1 3 L 43 3 L 43 16 L 29 16 L 29 61 L 15 61 L 15 16 L 1 16 Z' },
+        U: { w: 45, d: 'M 2 3 L 16 3 L 16 47 L 29 47 L 29 3 L 43 3 L 43 51 L 35 61 L 10 61 L 2 51 Z' },
+        ' ': { w: 22, d: '' },
+      };
+      const JITTER = [[-1.5,-2],[1,1.5],[-0.5,-1],[1.5,1],[-1,0],[0.5,-1.5],[-1.2,1.2],[1.2,-1],[-0.8,1.5]];
+
+      function wordSvg(word, x, y, scale, gap, fill, shade, ex, ey, tilt, prefix) {
+        const chars = word.split('');
+        const totalW = chars.reduce((acc, ch, i) => acc + (GLYPHS[ch]?.w ?? 36) + (i > 0 ? gap : 0), 0);
+        let cur = -totalW / 2;
+        let inner = '';
+        chars.forEach((ch, idx) => {
+          const g = GLYPHS[ch];
+          const px = cur;
+          cur += (g?.w ?? 36) + gap;
+          if (!g || !g.d) return;
+          const [dy, rot] = JITTER[idx % JITTER.length];
+          const cid = prefix + '-' + idx;
+          inner += `
+            <g transform="translate(${px}, ${dy}) rotate(${rot} ${g.w / 2} 32)">
+              <path d="${g.d}" transform="translate(${ex}, ${ey})" fill="#120E0C" stroke="#120E0C" stroke-width="16" stroke-linejoin="miter" stroke-miterlimit="3" fill-rule="evenodd" />
+              <path d="${g.d}" fill="#120E0C" stroke="#120E0C" stroke-width="12" stroke-linejoin="miter" stroke-miterlimit="3" fill-rule="evenodd" />
+              <defs><clipPath id="${cid}"><path d="${g.d}" fill-rule="evenodd" /></clipPath></defs>
+              <path d="${g.d}" fill="${fill}" fill-rule="evenodd" />
+              <g clip-path="url(#${cid})"><polygon points="-8,46 66,40 66,74 -8,74" fill="${shade}" /></g>
+            </g>`;
+        });
+        return `<g transform="translate(${x}, ${y}) rotate(${tilt}) scale(${scale})">${inner}</g>`;
+      }
+
+      const svg = `
+        <svg viewBox="0 0 640 315" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <!-- Original diagonal slashes -->
+          <polygon points="36,154 610,64 592,98 62,174" fill="#120E0C" />
+          <polygon points="48,150 598,68 586,90 66,164" fill="#36BD58" />
+          <polygon points="94,48 312,18 296,34 112,58" fill="#120E0C" />
+          <polygon points="104,46 298,22 288,31 116,53" fill="#FFBE3B" />
+          <!-- Blue Mod Tutorial accent slash -->
+          <polygon points="62,256 594,218 576,252 84,282" fill="#120E0C" />
+          <polygon points="74,254 582,222 568,246 90,274" fill="#0284C7" />
+          <!-- Speed streaks -->
+          <path d="M 18 106 L 78 96" stroke="#120E0C" stroke-width="9" stroke-linecap="square" />
+          <path d="M 20 106 L 76 96" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square" />
+          <path d="M 8 130 L 62 122" stroke="#120E0C" stroke-width="9" stroke-linecap="square" />
+          <path d="M 10 130 L 60 122" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square" />
+          <path d="M 556 44 L 620 30" stroke="#120E0C" stroke-width="9" stroke-linecap="square" />
+          <path d="M 558 44 L 618 30" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square" />
+          <path d="M 574 128 L 630 118" stroke="#120E0C" stroke-width="9" stroke-linecap="square" />
+          <path d="M 576 128 L 628 118" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square" />
+          <!-- Rough paint flecks -->
+          <polygon points="82,72 95,66 91,79" fill="#FFBE3B" stroke="#120E0C" stroke-width="3.5" />
+          <polygon points="528,36 544,28 538,45" fill="#5CE66B" stroke="#120E0C" stroke-width="3.5" />
+          <polygon points="562,152 578,146 571,161" fill="#38BDF8" stroke="#120E0C" stroke-width="3.5" />
+          <polygon points="48,236 66,228 60,245" fill="#38BDF8" stroke="#120E0C" stroke-width="3.5" />
+          <!-- SPHERICAL + MONKE + Blue MOD TUTORIAL -->
+          ${wordSvg('SPHERICAL', 318, 40, 1.12, 5, '#FFFFFF', '#DCE6F2', 5, 10, -2.4, 'sp')}
+          ${wordSvg('MONKE', 330, 120, 1.36, 8, '#FFCC33', '#E3921B', 6, 11, -1.2, 'mk')}
+          ${wordSvg('MOD TUTORIAL', 324, 226, 0.88, 5, '#38BDF8', '#0284C7', 5, 9, -1.6, 'mt')}
+        </svg>`;
+      document.getElementById('logo-mount').innerHTML = svg;
+    })();
+
+    // =========================================================================
+    // 2. Copy Helpers
+    // =========================================================================
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(() => {
+          const prev = btn.textContent;
+          btn.textContent = 'COPIED!';
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        });
+      });
+    });
+    document.querySelectorAll('[data-copy-el]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.getAttribute('data-copy-el'));
+        if (!el) return;
+        navigator.clipboard.writeText(el.textContent).then(() => {
+          const prev = btn.textContent;
+          btn.textContent = 'COPIED!';
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        });
+      });
+    });
+
+    // =========================================================================
+    // 3. Create Link Studio (Import Files -> Working ?mod= Link)
+    // =========================================================================
+    const importedFiles = new Map();
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('file-input');
+    const fileListEl = document.getElementById('file-list');
+    const shCheckEl = document.getElementById('sh-check');
+    const statusEl = document.getElementById('link-status');
+    const outputEl = document.getElementById('link-output');
+    const genUrlEl = document.getElementById('generated-url');
+    const linkSizeEl = document.getElementById('link-size');
+    const testLinkEl = document.getElementById('btn-test-link');
+    const modNameEl = document.getElementById('mod-name');
+
+    function bytesToBase64Url(bytes) {
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function base64UrlToBytes(b64) {
+      const std = b64.replace(/-/g, '+').replace(/_/g, '/');
+      const padded = std + '='.repeat((4 - (std.length % 4)) % 4);
+      const bin = atob(padded);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+
+    async function encodePayload(obj) {
+      const jsonBytes = new TextEncoder().encode(JSON.stringify(obj));
+      if (typeof CompressionStream !== 'undefined') {
+        const cs = new CompressionStream('gzip');
+        const writer = cs.writable.getWriter();
+        writer.write(jsonBytes);
+        writer.close();
+        const compressed = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+        return 'z:' + bytesToBase64Url(compressed);
+      }
+      return 'p:' + bytesToBase64Url(jsonBytes);
+    }
+
+    async function decodePayload(encoded) {
+      const isGzip = encoded.startsWith('z:');
+      const isPlain = encoded.startsWith('p:');
+      const rawBytes = base64UrlToBytes(isGzip || isPlain ? encoded.slice(2) : encoded);
+      if (isGzip && typeof DecompressionStream !== 'undefined') {
+        const ds = new DecompressionStream('gzip');
+        const writer = ds.writable.getWriter();
+        writer.write(rawBytes);
+        writer.close();
+        const decompressed = new Uint8Array(await new Response(ds.readable).arrayBuffer());
+        return JSON.parse(new TextDecoder().decode(decompressed));
+      }
+      return JSON.parse(new TextDecoder().decode(rawBytes));
+    }
+
+    function renderFiles() {
+      fileListEl.innerHTML = '';
+      statusEl.textContent = '';
+      const names = Array.from(importedFiles.keys()).sort();
+      const hasSh = names.some((n) => n.toLowerCase().endsWith('.sh'));
+      if (names.length === 0) {
+        shCheckEl.textContent = 'IMPORT A .sh FILE FIRST';
+        shCheckEl.style.background = '#FFFDF7';
+      } else if (hasSh) {
+        shCheckEl.textContent = names.length + ' FILE' + (names.length === 1 ? '' : 'S') + ' READY (.sh FOUND)';
+        shCheckEl.style.background = '#86EFAC';
+      } else {
+        shCheckEl.textContent = 'MISSING A .sh ENTRYPOINT FILE!';
+        shCheckEl.style.background = '#FCA5A5';
+      }
+
+      names.forEach((name) => {
+        const content = importedFiles.get(name);
+        const row = document.createElement('div');
+        row.className = 'file-row';
+        const isSh = name.toLowerCase().endsWith('.sh');
+        row.innerHTML = `
+          <div class="file-meta">
+            <span class="${isSh ? 'tag-sh' : 'tag-file'}">${isSh ? 'SH' : 'FILE'}</span>
+            <span>${name.replace(/</g, '&lt;')}</span>
+            <span style="color:#6B4F3B;font-size:11px;">(${content.length} bytes)</span>
+          </div>
+          <button type="button" class="copy-mini" style="background:#FCA5A5;">REMOVE</button>
+        `;
+        row.querySelector('button').onclick = () => {
+          importedFiles.delete(name);
+          outputEl.classList.remove('show');
+          renderFiles();
+        };
+        fileListEl.appendChild(row);
+      });
+    }
+
+    async function handleFileList(files) {
+      for (const file of Array.from(files)) {
+        if (file.size > 250000) {
+          statusEl.textContent = file.name + ' is too large (max 250 KB per file).';
+          continue;
+        }
+        const text = await file.text();
+        importedFiles.set(file.name, text);
+      }
+      renderFiles();
+    }
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') fileInput.click(); });
+    document.getElementById('btn-import').addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files) void handleFileList(e.target.files);
+      fileInput.value = '';
+    });
+
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer?.files) void handleFileList(e.dataTransfer.files);
+    });
+
+    document.getElementById('btn-load-starter').addEventListener('click', () => {
+      importedFiles.set('run.sh', document.getElementById('tpl-runsh').textContent);
+      importedFiles.set('mod.js', document.getElementById('tpl-modjs').textContent);
+      if (!modNameEl.value.trim()) modNameEl.value = 'my-first-mod';
+      renderFiles();
+    });
+
+    document.getElementById('btn-clear-files').addEventListener('click', () => {
+      importedFiles.clear();
+      outputEl.classList.remove('show');
+      renderFiles();
+    });
+
+    document.getElementById('btn-create-link').addEventListener('click', async () => {
+      statusEl.textContent = '';
+      if (importedFiles.size === 0) {
+        statusEl.textContent = 'Import your mod files first (or click LOAD STARTER to test).';
+        return;
+      }
+      const names = Array.from(importedFiles.keys());
+      const shFiles = names.filter((n) => n.toLowerCase().endsWith('.sh'));
+      if (shFiles.length === 0) {
+        statusEl.textContent = 'Your mod must include at least one .sh entrypoint file (like run.sh).';
+        return;
+      }
+      const entrySh = shFiles.find((n) => n.toLowerCase() === 'run.sh') || shFiles[0];
+      const filesObj = {};
+      importedFiles.forEach((v, k) => { filesObj[k] = v; });
+
+      try {
+        const encoded = await encodePayload({
+          name: (modNameEl.value.trim() || 'custom-mod').slice(0, 40),
+          entrySh,
+          files: filesObj,
+        });
+        const base = window.location.origin + window.location.pathname;
+        const fullUrl = base + '?mod=' + encoded;
+        genUrlEl.value = fullUrl;
+        linkSizeEl.textContent = fullUrl.length + ' chars';
+        testLinkEl.href = fullUrl;
+        outputEl.classList.add('show');
+      } catch (err) {
+        statusEl.textContent = 'Could not encode mod link: ' + err.message;
+      }
+    });
+
+    document.getElementById('btn-copy-link').addEventListener('click', () => {
+      const btn = document.getElementById('btn-copy-link');
+      navigator.clipboard.writeText(genUrlEl.value).then(() => {
+        btn.textContent = 'COPIED TO CLIPBOARD!';
+        setTimeout(() => { btn.textContent = 'COPY MOD LINK'; }, 1600);
+      });
+    });
+
+    // Auto-detect incoming ?mod=... shared link
+    (async function checkIncomingMod() {
+      const params = new URLSearchParams(window.location.search);
+      const modParam = params.get('mod');
+      if (!modParam) return;
+      try {
+        const decoded = await decodePayload(modParam);
+        const fileNames = Object.keys(decoded.files || {});
+        if (!fileNames.length) return;
+        document.getElementById('shared-title').textContent = (decoded.name || 'CUSTOM MOD').toUpperCase();
+        document.getElementById('shared-files').textContent =
+          'Entrypoint: ' + (decoded.entrySh || fileNames[0]) + ' · Files: ' + fileNames.join(', ');
+        document.getElementById('shared-banner').classList.add('show');
+        document.getElementById('btn-copy-shared').addEventListener('click', () => {
+          const b = document.getElementById('btn-copy-shared');
+          navigator.clipboard.writeText(window.location.href).then(() => {
+            b.textContent = 'COPIED!';
+            setTimeout(() => { b.textContent = 'COPY LINK FOR CONSOLE'; }, 1500);
+          });
+        });
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

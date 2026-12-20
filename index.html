@@ -28,7 +28,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -54,7 +53,6 @@
       padding: 20px 18px 72px;
     }
 
-    /* Sticky Nav */
     .topnav {
       position: sticky;
       top: 12px;
@@ -92,11 +90,7 @@
     .nav-pill.red { background: #FEE2E2; color: #7F1D1D; }
     .nav-pill.red:hover { background: #FCA5A5; }
 
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 10px 0 26px;
-    }
+    .hero { text-align: center; padding: 10px 0 26px; }
 
     .logo-box {
       max-width: 660px;
@@ -119,7 +113,6 @@
       gap: 12px;
     }
 
-    /* Chunky Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -146,9 +139,7 @@
     .btn-blue:hover { background: #7DD3FC; }
     .btn-amber { background: var(--amber); color: var(--ink); }
     .btn-amber:hover { background: #FCD34D; }
-    .btn-red { background: var(--red); color: #FFFDF7; text-shadow: 0 2px 0 var(--ink); }
 
-    /* Cards / Sections */
     .section-card {
       background: var(--cream);
       border: 4px solid var(--ink);
@@ -173,11 +164,7 @@
     .section-head.blue { background: var(--blue); color: var(--ink); }
     .section-head.red { background: var(--red); color: #FFFDF7; text-shadow: 0 2px 0 var(--ink); }
 
-    .section-head h2 {
-      margin: 0;
-      font-size: 22px;
-      line-height: 1.15;
-    }
+    .section-head h2 { margin: 0; font-size: 22px; line-height: 1.15; }
 
     .badge {
       display: inline-block;
@@ -191,11 +178,8 @@
       text-shadow: none;
     }
 
-    .section-body {
-      padding: 20px;
-    }
+    .section-body { padding: 20px; }
 
-    /* Steps grid */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -223,18 +207,73 @@
       margin-bottom: 8px;
     }
 
-    .step-box h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
-    }
-    .step-box p {
-      margin: 0;
-      font-size: 13.5px;
-      color: #3E2A1E;
-      font-weight: 600;
+    .step-box h3 { margin: 0 0 6px; font-size: 15px; }
+    .step-box p { margin: 0; font-size: 13.5px; color: #3E2A1E; font-weight: 600; }
+
+    /* Supported Languages Showcase */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
-    /* Code blocks */
+    .lang-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-bottom-width: 6px;
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .lang-card.js-card { background: #FEFCE8; }
+    .lang-card.py-card { background: #EFF6FF; }
+
+    .lang-icon {
+      flex: 0 0 54px;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 3px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 rgba(29, 19, 14, 0.25);
+    }
+
+    .lang-card h3 { margin: 0 0 4px; font-size: 16px; }
+    .lang-card p { margin: 0; font-size: 13px; font-weight: 650; color: #3B281E; }
+
+    /* Language Switcher Tabs */
+    .lang-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .lang-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      border: 3px solid var(--ink);
+      border-bottom-width: 5px;
+      border-radius: 12px;
+      padding: 8px 16px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 900;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+    .lang-tab.active-js { background: #F7DF1E; }
+    .lang-tab.active-py { background: #38BDF8; }
+    .lang-pane { display: none; }
+    .lang-pane.active { display: block; }
+
     .code-wrap {
       position: relative;
       background: #141A24;
@@ -278,10 +317,9 @@
     }
     .copy-mini:hover { background: #FCD34D; }
 
-    /* API Pills */
     .api-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 10px;
       margin-top: 14px;
     }
@@ -295,17 +333,16 @@
     .api-item code {
       display: block;
       font-weight: 800;
-      font-size: 12.5px;
-      color: var(--blue-dark);
-      margin-bottom: 3px;
-    }
-    .api-item span {
       font-size: 12px;
-      font-weight: 600;
-      color: #4A3528;
+      color: var(--blue-dark);
+      margin-bottom: 2px;
     }
+    .api-item code.py-code {
+      color: #1D4ED8;
+      margin-bottom: 4px;
+    }
+    .api-item span { font-size: 12px; font-weight: 600; color: #4A3528; }
 
-    /* Create Link Studio */
     .dropzone {
       border: 3.5px dashed var(--ink);
       border-radius: 18px;
@@ -315,10 +352,7 @@
       cursor: pointer;
       transition: background 0.12s ease, transform 0.1s ease;
     }
-    .dropzone.dragover {
-      background: #BAE6FD;
-      transform: scale(1.01);
-    }
+    .dropzone.dragover { background: #BAE6FD; transform: scale(1.01); }
 
     .field-row {
       display: flex;
@@ -342,12 +376,7 @@
     }
     .text-input:focus { border-color: var(--blue-dark); }
 
-    .file-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 14px;
-    }
+    .file-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 
     .file-row {
       display: flex;
@@ -361,32 +390,12 @@
       padding: 8px 12px;
     }
 
-    .file-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 800;
-    }
+    .file-meta { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; }
 
-    .tag-sh {
-      background: var(--green);
-      color: #FFFDF7;
-      border: 2px solid var(--ink);
-      border-radius: 7px;
-      padding: 1px 7px;
-      font-size: 10px;
-      font-weight: 900;
-    }
-    .tag-file {
-      background: var(--blue);
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      border-radius: 7px;
-      padding: 1px 7px;
-      font-size: 10px;
-      font-weight: 900;
-    }
+    .tag-sh { background: var(--green); color: #FFFDF7; border: 2px solid var(--ink); border-radius: 7px; padding: 1px 7px; font-size: 10px; font-weight: 900; }
+    .tag-js { background: #F7DF1E; color: var(--ink); border: 2px solid var(--ink); border-radius: 7px; padding: 1px 7px; font-size: 10px; font-weight: 900; }
+    .tag-py { background: #3776AB; color: #FFD43B; border: 2px solid var(--ink); border-radius: 7px; padding: 1px 7px; font-size: 10px; font-weight: 900; }
+    .tag-file { background: var(--blue); color: var(--ink); border: 2px solid var(--ink); border-radius: 7px; padding: 1px 7px; font-size: 10px; font-weight: 900; }
 
     .link-output {
       margin-top: 16px;
@@ -398,14 +407,8 @@
     }
     .link-output.show { display: block; }
 
-    .status-msg {
-      margin-top: 10px;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--red-dark);
-    }
+    .status-msg { margin-top: 10px; font-size: 13px; font-weight: 800; color: var(--red-dark); }
 
-    /* Shared link banner when opening ?mod=... */
     .shared-banner {
       display: none;
       margin-bottom: 22px;
@@ -417,7 +420,6 @@
     }
     .shared-banner.show { display: block; }
 
-    /* Rules cards */
     .rules-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -433,16 +435,8 @@
     }
     .rule-card.danger { background: #FEE2E2; }
     .rule-card.warn { background: #FEF3C7; }
-    .rule-card h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
-    }
-    .rule-card p {
-      margin: 0;
-      font-size: 13px;
-      font-weight: 650;
-      color: #2B1C14;
-    }
+    .rule-card h3 { margin: 0 0 6px; font-size: 15px; }
+    .rule-card p { margin: 0; font-size: 13px; font-weight: 650; color: #2B1C14; }
 
     footer {
       text-align: center;
@@ -467,7 +461,7 @@
       <a class="nav-pill red font-gtag" href="#rules">4. MOD RULES</a>
     </nav>
 
-    <!-- Decoded Shared Mod Banner (auto-shows when someone visits ?mod=...) -->
+    <!-- Decoded Shared Mod Banner -->
     <div id="shared-banner" class="shared-banner">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
         <div>
@@ -484,8 +478,8 @@
       <div class="logo-box" id="logo-mount" role="img" aria-label="Spherical Monke: Mod Tutorial"></div>
       <p class="hero-sub">
         Learn where the Secret Command Prompt is hidden, how to build &amp; run mods for
-        <strong>Spherical Monke</strong>, and how to generate a working mod link even if you
-        don&apos;t have a GitHub account!
+        <strong>Spherical Monke</strong> in <strong>JavaScript</strong> or <strong>Python</strong>,
+        and how to generate a working mod link even if you don&apos;t have a GitHub account!
       </p>
       <div class="hero-actions">
         <a href="#console" class="btn btn-green font-gtag">START TUTORIAL</a>
@@ -529,58 +523,136 @@
       </div>
     </section>
 
-    <!-- SECTION 2: How to Make a Mod -->
+    <!-- SECTION 2: What You Can Use (JS + Python) & How to Make a Mod -->
     <section id="build" class="section-card">
       <div class="section-head">
-        <h2 class="font-gtag">2. HOW TO MAKE A MOD</h2>
-        <span class="badge">run.sh + .js</span>
+        <h2 class="font-gtag">2. HOW TO MAKE A MOD (JS &amp; PYTHON)</h2>
+        <span class="badge">run.sh + .js / .py</span>
       </div>
       <div class="section-body">
-        <p style="margin-top:0;font-weight:700;font-size:14.5px;">
-          Every Spherical Monke mod needs at least one <code>.sh</code> file (recommended: <code>run.sh</code>) as the entrypoint.
-          Inside <code>run.sh</code>, you can run shell commands or launch a JavaScript file with <code>node mymod.js</code> to interact with the live game!
-        </p>
-
-        <div class="code-wrap">
-          <div class="code-bar">
-            <span>run.sh — Mod Entrypoint</span>
-            <button class="copy-mini" type="button" data-copy-el="tpl-runsh">COPY</button>
+        <h3 class="font-gtag" style="margin:0 0 10px;font-size:17px;">WHAT LANGUAGES CAN YOU USE?</h3>
+        <div class="lang-grid">
+          <!-- JavaScript Card -->
+          <div class="lang-card js-card">
+            <div class="lang-icon" style="background:#F7DF1E;" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="38" height="38">
+                <rect width="48" height="48" rx="8" fill="#F7DF1E"/>
+                <path d="M21.5 34.8c0 3.7-2.2 5.4-5.4 5.4-2.9 0-4.6-1.5-5.4-3.3l3-1.8c.6 1 1.1 1.9 2.3 1.9 1.2 0 1.9-.5 1.9-2.3V21.5h3.6v13.3zm11.2 5.4c-3.6 0-5.9-1.7-7-3.9l3-1.7c.8 1.3 1.8 2.3 3.7 2.3 1.6 0 2.6-.8 2.6-1.9 0-1.3-1-1.8-2.8-2.5l-1-.4c-2.8-1.2-4.6-2.7-4.6-5.8 0-2.9 2.2-5.1 5.6-5.1 2.4 0 4.2.8 5.4 3l-3 1.9c-.7-1.2-1.4-1.6-2.5-1.6-1.1 0-1.8.7-1.8 1.6 0 1.1.7 1.6 2.3 2.3l1 .4c3.3 1.4 5.1 2.9 5.1 6.1 0 3.5-2.7 5.3-6 5.3z" fill="#1D130E"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-gtag">JAVASCRIPT (<code>node mod.js</code>)</h3>
+              <p>Runs instantly in the browser with full access to <code>game.*</code>, <code>fs.*</code>, and DOM UI overlays for custom menus &amp; HUDs.</p>
+            </div>
           </div>
-          <pre id="tpl-runsh">#!/bin/sh
-echo "Loading My First Spherical Monke Mod..."
-node mod.js
-echo "Done!"</pre>
+
+          <!-- Python Card -->
+          <div class="lang-card py-card">
+            <div class="lang-icon" style="background:#1E3A8A;" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="38" height="38">
+                <path fill="#3776AB" d="M23.8 6c-6.8 0-6.4 2.9-6.4 2.9v3h6.6v.9H14.8S10 12.2 10 19.2c0 7 4.2 6.8 4.2 6.8h2.5v-3.3s-.1-4.2 4.1-4.2h7s3.9.1 3.9-3.8V9.6S32.3 6 23.8 6zm-3.6 2.2c.7 0 1.3.6 1.3 1.3s-.6 1.3-1.3 1.3-1.3-.6-1.3-1.3.6-1.3 1.3-1.3z"/>
+                <path fill="#FFD43B" d="M24.2 42c6.8 0 6.4-2.9 6.4-2.9v-3H24v-.9h9.2s4.8.6 4.8-6.4c0-7-4.2-6.8-4.2-6.8h-2.5v3.3s.1 4.2-4.1 4.2h-7s-3.9-.1-3.9 3.8v5.1S15.7 42 24.2 42zm3.6-2.2c-.7 0-1.3-.6-1.3-1.3s.6-1.3 1.3-1.3 1.3.6 1.3 1.3-.6 1.3-1.3 1.3z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-gtag">PYTHON 3 (<code>python3 mod.py</code>)</h3>
+              <p>Real CPython 3 running right in the browser! Supports <code>import game</code>, <code>print()</code>, <code>open()</code>, and multi-file Python imports.</p>
+            </div>
+          </div>
         </div>
 
-        <div class="code-wrap">
-          <div class="code-bar">
-            <span>mod.js — Live Game JavaScript</span>
-            <button class="copy-mini" type="button" data-copy-el="tpl-modjs">COPY</button>
+        <p style="margin-top:0;font-weight:700;font-size:14.5px;">
+          Every Spherical Monke mod starts with a <code>run.sh</code> entrypoint that launches either your JavaScript file (<code>node mod.js</code>) or your Python script (<code>python3 mod.py</code>). Pick a language below to copy starter templates:
+        </p>
+
+        <!-- Language Switcher -->
+        <div class="lang-tabs" role="tablist">
+          <button type="button" id="tab-js" class="lang-tab active-js font-gtag" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <rect width="24" height="24" rx="4" fill="#F7DF1E" stroke="#1D130E" stroke-width="2"/>
+              <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="900" fill="#1D130E" font-family="sans-serif">JS</text>
+            </svg>
+            JAVASCRIPT STARTER
+          </button>
+          <button type="button" id="tab-py" class="lang-tab font-gtag" role="tab" aria-selected="false">
+            <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">
+              <path fill="#3776AB" d="M23.8 6c-6.8 0-6.4 2.9-6.4 2.9v3h6.6v.9H14.8S10 12.2 10 19.2c0 7 4.2 6.8 4.2 6.8h2.5v-3.3s-.1-4.2 4.1-4.2h7s3.9.1 3.9-3.8V9.6S32.3 6 23.8 6z"/>
+              <path fill="#FFD43B" d="M24.2 42c6.8 0 6.4-2.9 6.4-2.9v-3H24v-.9h9.2s4.8.6 4.8-6.4c0-7-4.2-6.8-4.2-6.8h-2.5v3.3s.1 4.2-4.1 4.2h-7s-3.9-.1-3.9 3.8v5.1S15.7 42 24.2 42z"/>
+            </svg>
+            PYTHON STARTER
+          </button>
+        </div>
+
+        <!-- JS Starter Pane -->
+        <div id="pane-js" class="lang-pane active">
+          <div class="code-wrap">
+            <div class="code-bar">
+              <span>run.sh — JavaScript Entrypoint</span>
+              <button class="copy-mini" type="button" data-copy-el="tpl-runsh-js">COPY</button>
+            </div>
+            <pre id="tpl-runsh-js">#!/bin/sh
+echo "Loading My JavaScript Mod..."
+node mod.js
+echo "Done!"</pre>
           </div>
-          <pre id="tpl-modjs">// Runs inside Spherical Monke when launched from run.sh
+          <div class="code-wrap">
+            <div class="code-bar">
+              <span>mod.js — Live Game JavaScript</span>
+              <button class="copy-mini" type="button" data-copy-el="tpl-modjs">COPY</button>
+            </div>
+            <pre id="tpl-modjs">// Runs inside Spherical Monke when launched from run.sh
 game.setColor('#38BDF8');
 game.spawnParticles(40, '#38BDF8');
 game.setGravityScale(0.75);
-console.log('My mod is active!');
+console.log('My JavaScript mod is active!');
 game.enterGame();</pre>
+          </div>
         </div>
 
-        <h3 class="font-gtag" style="margin:20px 0 8px;font-size:17px;">BUILT-IN <code>game</code> API REFERENCE</h3>
+        <!-- Python Starter Pane -->
+        <div id="pane-py" class="lang-pane">
+          <div class="code-wrap">
+            <div class="code-bar">
+              <span>run.sh — Python 3 Entrypoint</span>
+              <button class="copy-mini" type="button" data-copy-el="tpl-runsh-py">COPY</button>
+            </div>
+            <pre id="tpl-runsh-py">#!/bin/sh
+echo "Loading My Python Mod..."
+python3 mod.py
+echo "Done!"</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-bar">
+              <span>mod.py — Live Game Python 3</span>
+              <button class="copy-mini" type="button" data-copy-el="tpl-modpy">COPY</button>
+            </div>
+            <pre id="tpl-modpy"># Runs real Python 3 inside Spherical Monke!
+import game
+
+game.set_color("#38BDF8")
+game.spawn_particles(40, "#FFD43B")
+game.set_gravity_scale(0.75)
+print("My Python mod is active!")
+game.enter_game()</pre>
+          </div>
+        </div>
+
+        <h3 class="font-gtag" style="margin:20px 0 8px;font-size:17px;">BUILT-IN <code>game</code> API (JS &amp; PYTHON)</h3>
         <div class="api-grid">
-          <div class="api-item"><code>game.setColor('#38BDF8')</code><span>Change your monke body color live.</span></div>
-          <div class="api-item"><code>game.setName('MONKE')</code><span>Change your local display name.</span></div>
-          <div class="api-item"><code>game.setPosition(x, y)</code><span>Teleport your monke to coordinates.</span></div>
-          <div class="api-item"><code>game.setVelocity(vx, vy)</code><span>Launch your monke with custom speed.</span></div>
-          <div class="api-item"><code>game.setGravityScale(0.5)</code><span>Adjust gravity (low-grav / moon mode).</span></div>
-          <div class="api-item"><code>game.setSpeedMultiplier(2)</code><span>Scale movement speed (0.2x to 8x).</span></div>
-          <div class="api-item"><code>game.setJumpMultiplier(1.5)</code><span>Boost arm push / jump power.</span></div>
-          <div class="api-item"><code>game.setFlyMode(true)</code><span>Toggle free-fly mode.</span></div>
-          <div class="api-item"><code>game.setNoClip(true)</code><span>Toggle noclip through walls.</span></div>
-          <div class="api-item"><code>game.setMap('forest')</code><span>Switch maps (forest, mall, canyons...).</span></div>
-          <div class="api-item"><code>game.setFilter('hue-rotate(90deg)')</code><span>Apply live CSS visual filters.</span></div>
-          <div class="api-item"><code>game.spawnParticles(30, '#FFCC33')</code><span>Burst spark particles around you.</span></div>
-          <div class="api-item"><code>game.enterGame()</code><span>Close console &amp; jump into the game.</span></div>
-          <div class="api-item"><code>fs.readFileSync('data.json')</code><span>Read any other file bundled in your mod.</span></div>
+          <div class="api-item"><code>JS: game.setColor('#38BDF8')</code><code class="py-code">PY: game.set_color('#38BDF8')</code><span>Change your monke body color live.</span></div>
+          <div class="api-item"><code>JS: game.setName('MONKE')</code><code class="py-code">PY: game.set_name('MONKE')</code><span>Change your local display name.</span></div>
+          <div class="api-item"><code>JS: game.setPosition(x, y)</code><code class="py-code">PY: game.set_position(x, y)</code><span>Teleport your monke to coordinates.</span></div>
+          <div class="api-item"><code>JS: game.setVelocity(vx, vy)</code><code class="py-code">PY: game.set_velocity(vx, vy)</code><span>Launch your monke with custom speed.</span></div>
+          <div class="api-item"><code>JS: game.setGravityScale(0.5)</code><code class="py-code">PY: game.set_gravity_scale(0.5)</code><span>Adjust gravity (low-grav / moon mode).</span></div>
+          <div class="api-item"><code>JS: game.setSpeedMultiplier(2)</code><code class="py-code">PY: game.set_speed_multiplier(2)</code><span>Scale movement speed (0.2x to 8x).</span></div>
+          <div class="api-item"><code>JS: game.setJumpMultiplier(1.5)</code><code class="py-code">PY: game.set_jump_multiplier(1.5)</code><span>Boost arm push / jump power.</span></div>
+          <div class="api-item"><code>JS: game.setFlyMode(true)</code><code class="py-code">PY: game.set_fly_mode(True)</code><span>Toggle free-fly mode.</span></div>
+          <div class="api-item"><code>JS: game.setNoClip(true)</code><code class="py-code">PY: game.set_no_clip(True)</code><span>Toggle noclip through walls.</span></div>
+          <div class="api-item"><code>JS: game.setMap('forest')</code><code class="py-code">PY: game.set_map('forest')</code><span>Switch maps (forest, mall, canyons...).</span></div>
+          <div class="api-item"><code>JS: game.setFilter('hue-rotate(90deg)')</code><code class="py-code">PY: game.set_filter('hue-rotate(90deg)')</code><span>Apply live CSS visual filters.</span></div>
+          <div class="api-item"><code>JS: game.spawnParticles(30, '#FFCC33')</code><code class="py-code">PY: game.spawn_particles(30, '#FFCC33')</code><span>Burst spark particles around you.</span></div>
+          <div class="api-item"><code>JS: game.enterGame()</code><code class="py-code">PY: game.enter_game()</code><span>Close console &amp; jump into the game.</span></div>
+          <div class="api-item"><code>JS: fs.readFileSync('data.json')</code><code class="py-code">PY: open('data.json').read()</code><span>Read any other file bundled in your mod.</span></div>
         </div>
       </div>
     </section>
@@ -594,7 +666,7 @@ game.enterGame();</pre>
       <div class="section-body">
         <p style="margin-top:0;font-weight:700;font-size:14.5px;">
           Don&apos;t have a GitHub account or don&apos;t want to make a public repository? Import the mod files you made
-          (<code>run.sh</code>, <code>.js</code>, <code>.json</code>, etc.) below and click
+          (<code>run.sh</code>, <code>.js</code>, <code>.py</code>, <code>.json</code>, etc.) below and click
           <strong>CREATE MOD LINK</strong>. It packs your files into a working link hosted right on this GitHub Page
           that you can paste straight into Spherical Monke&apos;s Secret Command Prompt!
         </p>
@@ -602,15 +674,16 @@ game.enterGame();</pre>
         <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Import mod files">
           <div class="font-gtag" style="font-size:19px;margin-bottom:4px;">DROP YOUR MOD FILES HERE OR CLICK TO IMPORT</div>
           <div style="font-size:13px;font-weight:700;color:#1E3A5F;">
-            Import your <code>run.sh</code> + any <code>.js</code> / <code>.json</code> files you made
+            Import your <code>run.sh</code> + any <code>.js</code>, <code>.py</code>, or <code>.json</code> files you made
           </div>
-          <input id="file-input" type="file" multiple accept=".sh,.js,.json,.txt,.md,.css,.html" style="display:none;" />
+          <input id="file-input" type="file" multiple accept=".sh,.js,.py,.json,.txt,.md,.css,.html" style="display:none;" />
         </div>
 
         <div class="field-row">
           <input id="mod-name" class="text-input" type="text" maxlength="40" placeholder="Mod name (e.g. my-cool-mod)" />
           <button id="btn-import" type="button" class="btn btn-amber font-gtag">IMPORT FILES</button>
-          <button id="btn-load-starter" type="button" class="btn font-gtag">LOAD STARTER</button>
+          <button id="btn-load-js" type="button" class="btn font-gtag" style="background:#FEF08A;">JS STARTER</button>
+          <button id="btn-load-py" type="button" class="btn font-gtag" style="background:#BAE6FD;">PYTHON STARTER</button>
           <button id="btn-clear-files" type="button" class="btn font-gtag">CLEAR</button>
         </div>
 
@@ -680,14 +753,12 @@ game.enterGame();</pre>
     </section>
 
     <footer class="font-gtag">
-      SPHERICAL MONKE: MOD TUTORIAL &middot; HOSTED ON GITHUB PAGES
+      SPHERICAL MONKE: MOD TUTORIAL &middot; SUPPORTS JAVASCRIPT &amp; PYTHON 3 &middot; HOSTED ON GITHUB PAGES
     </footer>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. Render Original Spherical Monke SVG Logo + Blue "MOD TUTORIAL" Text
-    // =========================================================================
+    // 1. Original Spherical Monke SVG Logo + Blue "MOD TUTORIAL" Text
     (function renderLogo() {
       const GLYPHS = {
         S: { w: 44, d: 'M 41 13 L 36 3 L 7 3 L 2 12 L 2 30 L 10 36 L 30 39 L 30 49 L 13 49 L 11 43 L 1 46 L 6 61 L 37 61 L 43 51 L 43 32 L 35 26 L 15 23 L 15 14 L 31 14 L 33 18 Z' },
@@ -734,17 +805,14 @@ game.enterGame();</pre>
         return `<g transform="translate(${x}, ${y}) rotate(${tilt}) scale(${scale})">${inner}</g>`;
       }
 
-      const svg = `
+      document.getElementById('logo-mount').innerHTML = `
         <svg viewBox="0 0 640 315" width="100%" xmlns="http://www.w3.org/2000/svg">
-          <!-- Original diagonal slashes -->
           <polygon points="36,154 610,64 592,98 62,174" fill="#120E0C" />
           <polygon points="48,150 598,68 586,90 66,164" fill="#36BD58" />
           <polygon points="94,48 312,18 296,34 112,58" fill="#120E0C" />
           <polygon points="104,46 298,22 288,31 116,53" fill="#FFBE3B" />
-          <!-- Blue Mod Tutorial accent slash -->
           <polygon points="62,256 594,218 576,252 84,282" fill="#120E0C" />
           <polygon points="74,254 582,222 568,246 90,274" fill="#0284C7" />
-          <!-- Speed streaks -->
           <path d="M 18 106 L 78 96" stroke="#120E0C" stroke-width="9" stroke-linecap="square" />
           <path d="M 20 106 L 76 96" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square" />
           <path d="M 8 130 L 62 122" stroke="#120E0C" stroke-width="9" stroke-linecap="square" />
@@ -753,22 +821,41 @@ game.enterGame();</pre>
           <path d="M 558 44 L 618 30" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square" />
           <path d="M 574 128 L 630 118" stroke="#120E0C" stroke-width="9" stroke-linecap="square" />
           <path d="M 576 128 L 628 118" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square" />
-          <!-- Rough paint flecks -->
           <polygon points="82,72 95,66 91,79" fill="#FFBE3B" stroke="#120E0C" stroke-width="3.5" />
           <polygon points="528,36 544,28 538,45" fill="#5CE66B" stroke="#120E0C" stroke-width="3.5" />
           <polygon points="562,152 578,146 571,161" fill="#38BDF8" stroke="#120E0C" stroke-width="3.5" />
           <polygon points="48,236 66,228 60,245" fill="#38BDF8" stroke="#120E0C" stroke-width="3.5" />
-          <!-- SPHERICAL + MONKE + Blue MOD TUTORIAL -->
           ${wordSvg('SPHERICAL', 318, 40, 1.12, 5, '#FFFFFF', '#DCE6F2', 5, 10, -2.4, 'sp')}
           ${wordSvg('MONKE', 330, 120, 1.36, 8, '#FFCC33', '#E3921B', 6, 11, -1.2, 'mk')}
           ${wordSvg('MOD TUTORIAL', 324, 226, 0.88, 5, '#38BDF8', '#0284C7', 5, 9, -1.6, 'mt')}
         </svg>`;
-      document.getElementById('logo-mount').innerHTML = svg;
     })();
 
-    // =========================================================================
-    // 2. Copy Helpers
-    // =========================================================================
+    // 2. Language Tabs (JS / Python)
+    const tabJs = document.getElementById('tab-js');
+    const tabPy = document.getElementById('tab-py');
+    const paneJs = document.getElementById('pane-js');
+    const panePy = document.getElementById('pane-py');
+
+    tabJs.addEventListener('click', () => {
+      tabJs.classList.add('active-js');
+      tabPy.classList.remove('active-py');
+      tabJs.setAttribute('aria-selected', 'true');
+      tabPy.setAttribute('aria-selected', 'false');
+      paneJs.classList.add('active');
+      panePy.classList.remove('active');
+    });
+
+    tabPy.addEventListener('click', () => {
+      tabPy.classList.add('active-py');
+      tabJs.classList.remove('active-js');
+      tabPy.setAttribute('aria-selected', 'true');
+      tabJs.setAttribute('aria-selected', 'false');
+      panePy.classList.add('active');
+      paneJs.classList.remove('active');
+    });
+
+    // 3. Copy Helpers
     document.querySelectorAll('[data-copy]').forEach((btn) => {
       btn.addEventListener('click', () => {
         navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(() => {
@@ -790,9 +877,7 @@ game.enterGame();</pre>
       });
     });
 
-    // =========================================================================
-    // 3. Create Link Studio (Import Files -> Working ?mod= Link)
-    // =========================================================================
+    // 4. Create Link Studio (Import JS or Python Mod Files -> Working ?mod= Link)
     const importedFiles = new Map();
     const dropzone = document.getElementById('dropzone');
     const fileInput = document.getElementById('file-input');
@@ -868,10 +953,12 @@ game.enterGame();</pre>
         const content = importedFiles.get(name);
         const row = document.createElement('div');
         row.className = 'file-row';
-        const isSh = name.toLowerCase().endsWith('.sh');
+        const lower = name.toLowerCase();
+        const tagClass = lower.endsWith('.sh') ? 'tag-sh' : lower.endsWith('.js') ? 'tag-js' : lower.endsWith('.py') ? 'tag-py' : 'tag-file';
+        const tagLabel = lower.endsWith('.sh') ? 'SH' : lower.endsWith('.js') ? 'JS' : lower.endsWith('.py') ? 'PY' : 'FILE';
         row.innerHTML = `
           <div class="file-meta">
-            <span class="${isSh ? 'tag-sh' : 'tag-file'}">${isSh ? 'SH' : 'FILE'}</span>
+            <span class="${tagClass}">${tagLabel}</span>
             <span>${name.replace(/</g, '&lt;')}</span>
             <span style="color:#6B4F3B;font-size:11px;">(${content.length} bytes)</span>
           </div>
@@ -914,10 +1001,19 @@ game.enterGame();</pre>
       if (e.dataTransfer?.files) void handleFileList(e.dataTransfer.files);
     });
 
-    document.getElementById('btn-load-starter').addEventListener('click', () => {
-      importedFiles.set('run.sh', document.getElementById('tpl-runsh').textContent);
+    document.getElementById('btn-load-js').addEventListener('click', () => {
+      importedFiles.clear();
+      importedFiles.set('run.sh', document.getElementById('tpl-runsh-js').textContent);
       importedFiles.set('mod.js', document.getElementById('tpl-modjs').textContent);
-      if (!modNameEl.value.trim()) modNameEl.value = 'my-first-mod';
+      modNameEl.value = 'my-js-mod';
+      renderFiles();
+    });
+
+    document.getElementById('btn-load-py').addEventListener('click', () => {
+      importedFiles.clear();
+      importedFiles.set('run.sh', document.getElementById('tpl-runsh-py').textContent);
+      importedFiles.set('mod.py', document.getElementById('tpl-modpy').textContent);
+      modNameEl.value = 'my-python-mod';
       renderFiles();
     });
 
@@ -930,7 +1026,7 @@ game.enterGame();</pre>
     document.getElementById('btn-create-link').addEventListener('click', async () => {
       statusEl.textContent = '';
       if (importedFiles.size === 0) {
-        statusEl.textContent = 'Import your mod files first (or click LOAD STARTER to test).';
+        statusEl.textContent = 'Import your mod files first (or click JS STARTER / PYTHON STARTER).';
         return;
       }
       const names = Array.from(importedFiles.keys());
@@ -968,7 +1064,6 @@ game.enterGame();</pre>
       });
     });
 
-    // Auto-detect incoming ?mod=... shared link
     (async function checkIncomingMod() {
       const params = new URLSearchParams(window.location.search);
       const modParam = params.get('mod');
